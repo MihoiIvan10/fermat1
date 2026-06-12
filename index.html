@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concurso Pierre Fermat 2026 — Consulta tu salón</title>
+  <meta name="description" content="Consulta el edificio y salón asignado para el Concurso de Matemáticas Pierre Fermat 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --surface: #13162a;
+      --surface2: #1b1f38;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #f0f2ff;
+      --text-muted: #8b91b8;
+      --text-hint: #555d88;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent-light: #a99fff;
+      --success-bg: #0d2a1e;
+      --success-border: rgba(52,211,153,0.3);
+      --success-text: #34d399;
+      --error-bg: #2a0d0d;
+      --error-border: rgba(248,113,113,0.3);
+      --error-text: #f87171;
+      --gold: #f5c842;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Grid background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 1.25rem;
+      font-size: 2rem;
+      position: relative;
+    }
+
+    .emblem::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(108,99,255,0.3);
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .header h1 span {
+      color: var(--accent-light);
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 1.25rem;
+      gap: 3px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      background: var(--surface2);
+      color: var(--text);
+      box-shadow: 0 0 0 1px var(--border-strong);
+    }
+
+    /* ── Input ── */
+    .input-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]::placeholder { color: var(--text-hint); }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn-search {
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-search:hover { opacity: 0.88; }
+    .btn-search:active { transform: scale(0.97); }
+
+    /* ── Results ── */
+    #results { margin-top: 1rem; }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+      margin-bottom: 0.75rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .result-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tag.folio {
+      font-family: 'Courier New', monospace;
+      color: var(--accent-light);
+      border-color: rgba(108,99,255,0.3);
+      background: rgba(108,99,255,0.08);
+    }
+
+    .salon-block {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .salon-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .salon-info {}
+
+    .salon-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .salon-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    /* ── Messages ── */
+    .msg {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .msg-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .msg-count {
+      font-size: 0.82rem;
+      color: var(--text-hint);
+      text-align: center;
+      padding: 0.5rem 0 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--text-hint);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .page { padding: 2rem 1rem 3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .btn-search span { display: none; }
+      .btn-search { padding: 11px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main">
+
+    <header class="header">
+      <div class="emblem" aria-hidden="true">🏆</div>
+      <h1>Concurso <span>Pierre Fermat</span> 2026</h1>
+      <p>Consulta el edificio y salón que te corresponden</p>
+    </header>
+
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Tipo de búsqueda">
+        <button class="tab active" role="tab" aria-selected="true"  id="tab-folio"  onclick="setTab('folio')">Por folio</button>
+        <button class="tab"        role="tab" aria-selected="false" id="tab-nombre" onclick="setTab('nombre')">Por nombre</button>
+      </div>
+
+      <label class="input-label" for="search-input" id="search-label">Número de folio</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="FERMAT-2026-44944"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-labelledby="search-label"
+          onkeydown="if(event.key==='Enter') buscar()"
+          oninput="limpiar()"
+        />
+        <button class="btn-search" onclick="buscar()" aria-label="Buscar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Buscar</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="results" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="footer">
+      <p>Concurso de Matemáticas Pierre Fermat &mdash; 2026</p>
+    </footer>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       DATOS — generados por convierte_datos.py
+       Reemplaza este bloque con el archivo datos.js
+       ═══════════════════════════════════════════════ -->
+  <script src="datos.js"></script>
+  <!-- Si no tienes datos.js aún, descomenta la línea de abajo para pruebas: -->
+  <!-- <script>const PARTICIPANTES = [];</script> -->
+
+  <script>
+    let modo = "folio";
+
+    function setTab(t) {
+      modo = t;
+      ["folio","nombre"].forEach(id => {
+        const el = document.getElementById("tab-" + id);
+        el.classList.toggle("active", id === t);
+        el.setAttribute("aria-selected", id === t);
+      });
+      const inp = document.getElementById("search-input");
+      const lbl = document.getElementById("search-label");
+      if (t === "folio") {
+        inp.placeholder = "FERMAT-2026-44944";
+        inp.value = "";
+        lbl.textContent = "Número de folio";
+      } else {
+        inp.placeholder = "Escribe tu nombre o apellido";
+        inp.value = "";
+        lbl.textContent = "Nombre o apellidos";
+      }
+      limpiar();
+      inp.focus();
+    }
+
+    function limpiar() {
+      document.getElementById("results").innerHTML = "";
+    }
+
+    function buscar() {
+      const q = document.getElementById("search-input").value.trim();
+      if (!q) return;
+
+      let encontrados = [];
+
+      if (modo === "folio") {
+        const qu = q.toUpperCase();
+        encontrados = PARTICIPANTES.filter(p =>
+          String(p["Folio"]).toUpperCase() === qu
+        );
+      } else {
+        const ql = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        encontrados = PARTICIPANTES.filter(p => {
+          const texto = [p["Nombre"], p["Apellido Paterno"], p["Apellido Materno"]]
+            .join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+          return texto.includes(ql);
+        });
+      }
+
+      renderizar(encontrados, q);
+    }
+
+    function renderizar(lista, q) {
+      const el = document.getElementById("results");
+
+      if (!lista.length) {
+        el.innerHTML = `
+          <div class="msg msg-error" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            No se encontró ningún participante con esos datos. Verifica la ortografía o el folio.
+          </div>`;
+        return;
+      }
+
+      const cards = lista.map(p => `
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-name">${esc(p["Nombre"])} ${esc(p["Apellido Paterno"])} ${esc(p["Apellido Materno"])}</div>
+            <div class="result-tags">
+              <span class="tag folio">${esc(p["Folio"])}</span>
+              <span class="tag">${esc(p["Nivel"])}</span>
+            </div>
+          </div>
+          <div class="salon-block">
+            <div class="salon-icon-wrap" aria-hidden="true">📍</div>
+            <div class="salon-info">
+              <div class="salon-label">Ubicación asignada</div>
+              <div class="salon-value">Edificio ${esc(p["Edificio"])} — Salón ${esc(p["Salon"])}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const conteo = lista.length > 1
+        ? `<p class="msg-count">${lista.length} coincidencias encontradas</p>`
+        : "";
+
+      el.innerHTML = cards + conteo;
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+  </script>
+</body>
+</html>
